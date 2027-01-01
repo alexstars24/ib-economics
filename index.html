@@ -106,9 +106,8 @@ body{font-size:16px}
   <script>
   (function(){
     try{
-      var t=localStorage.getItem('econ-theme');
-      if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-      document.documentElement.setAttribute('data-theme',t);
+      var t=localStorage.getItem('econ-theme-v2');
+      document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');
     }catch(e){}
   })();
   </script>
@@ -4552,14 +4551,14 @@ and keeping it too long risks high inflation.</li>
 <script>
 (function(){
   var root=document.documentElement,tbtn=document.getElementById('btn-theme'),sun=document.getElementById('icon-sun'),moon=document.getElementById('icon-moon');
-  function applyTheme(t){
+  function applyTheme(t,save){
     root.setAttribute('data-theme',t);
     sun.classList.toggle('hidden',t!=='dark');
     moon.classList.toggle('hidden',t==='dark');
-    try{localStorage.setItem('econ-theme',t);}catch(e){}
+    if(save){try{localStorage.setItem('econ-theme-v2',t);}catch(e){}}
   }
-  applyTheme(root.getAttribute('data-theme')==='dark'?'dark':'light');
-  tbtn.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  applyTheme(root.getAttribute('data-theme')==='dark'?'dark':'light',false);
+  tbtn.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',true);});
   var toc=document.getElementById('TOC'),btn=document.getElementById('tocbtn'),now=document.getElementById('tocnow');
   btn.addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('toc-open');});
   document.addEventListener('click',function(e){if(document.body.classList.contains('toc-open')&&!toc.contains(e.target))document.body.classList.remove('toc-open');});
