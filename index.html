@@ -30,13 +30,14 @@ margin: 0 0.8em 0.2em -1.6em;
 vertical-align: middle;
 }
 </style>
-  <style type="text/css">:root{--bg:#FAF9F5;--ink:#1F1E1D;--muted:#6B665E;--line:#E4DED2;--accent:#C96442;--mark:#F6E3A3;--quote:#F2EEE5;--side:18rem}
+  <style type="text/css">:root{color-scheme:light;--bg:#FAF9F5;--ink:#1F1E1D;--muted:#6B665E;--line:#E4DED2;--accent:#C96442;--mark:#F6E3A3;--quote:#F2EEE5;--quote-border:#CFC6B4;--hover:#F2EEE5;--stripe:rgba(242,238,229,.42);--side:18rem}
+html[data-theme="dark"]{color-scheme:dark;--bg:#121110;--ink:#F1EFE8;--muted:#8D897F;--line:#2C2A26;--accent:#D97757;--mark:rgba(226,170,84,.28);--quote:#191816;--quote-border:#413E38;--hover:#252320;--stripe:rgba(255,255,255,.03)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Iowan Old Style","Charter","Georgia","Songti SC",serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Iowan Old Style","Charter","Georgia","Songti SC",serif;-webkit-text-size-adjust:100%;transition:background-color .15s,color .15s}
 body{padding:2.5rem 1.5rem 6rem calc(var(--side) + 3rem)}
-body>*:not(#TOC):not(#tocbar){max-width:46rem;margin-left:auto;margin-right:auto}
-#TOC{position:fixed;top:0;left:0;bottom:0;width:var(--side);overflow-y:auto;padding:1.5rem 1rem 3rem 1.25rem;border-right:1px solid var(--line);background:var(--bg);font:14px/1.45 -apple-system,"Helvetica Neue","PingFang SC",sans-serif;margin:0;max-width:none}
+body>*:not(#TOC):not(#tocbar):not(#btn-theme){max-width:46rem;margin-left:auto;margin-right:auto}
+#TOC{position:fixed;top:0;left:0;bottom:0;width:var(--side);overflow-y:auto;padding:1.5rem 1rem 3rem 1.25rem;border-right:1px solid var(--line);background:var(--bg);font:14px/1.45 -apple-system,"Helvetica Neue","PingFang SC",sans-serif;margin:0;max-width:none;transition:background-color .15s,border-color .15s}
 #TOC ul{list-style:none;margin:0;padding:0}
 #TOC li{margin:0}
 #TOC>ul>li{margin-top:.9rem}
@@ -45,24 +46,29 @@ body>*:not(#TOC):not(#tocbar){max-width:46rem;margin-left:auto;margin-right:auto
 #TOC ul ul ul{padding-left:.8rem}
 #TOC ul ul ul a{color:var(--muted);font-size:13px}
 #TOC a{display:block;padding:.18rem .4rem;border-radius:3px;color:var(--ink);text-decoration:none}
-#TOC a:hover{background:var(--quote)}
+#TOC a:hover{background:var(--hover)}
 #TOC a.active{background:var(--mark);color:var(--ink)}
 #tocbar{display:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);cursor:pointer;padding:0;transition:background .14s,color .14s}
+.icon-btn:hover{background:var(--hover);color:var(--ink)}
+.icon-btn .hidden{display:none}
+#btn-theme{position:fixed;top:.9rem;right:1rem;z-index:30}
 h1{font-size:2rem;line-height:1.25;margin:3.2rem auto 1rem;padding-top:1.2rem;border-top:2px solid var(--ink)}
 h2{font-size:1.45rem;line-height:1.3;margin:2.6rem auto .8rem}
 h3{font-size:1.1rem;margin:2rem auto .6rem}
 h3.kp{background:none;padding:0}
-h3.kp span.kpt{background:var(--mark);padding:.1rem .45rem;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h3.kp span.kpt{background:var(--mark);color:var(--ink);padding:.1rem .45rem;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 hr{border:none;border-top:1px solid var(--line);margin:2.2rem auto}
 hr:has(+h1){display:none}
 p.note,p.xref{color:var(--muted);font-size:.9rem;line-height:1.45;margin:-.15rem auto .85rem}
 a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
-mark{background:var(--mark);padding:0 .15em;border-radius:2px}
+mark{background:var(--mark);color:var(--ink);padding:0 .15em;border-radius:2px}
 strong em,em strong{font-style:italic}
 img{max-width:100%;height:auto;display:block;margin:1rem auto;background:#fff;border-radius:4px}
+html[data-theme="dark"] img{filter:invert(.92) hue-rotate(180deg)}
 figure{margin:1.2rem auto}
 figcaption{display:none}
-blockquote{margin:1.2rem auto;padding:.75rem 1rem;background:var(--quote);border-left:3px solid #CFC6B4;border-radius:0 4px 4px 0}
+blockquote{margin:1.2rem auto;padding:.75rem 1rem;background:var(--quote);border-left:3px solid var(--quote-border);border-radius:0 4px 4px 0}
 blockquote p{margin:.4rem 0}
 blockquote p:first-child{margin-top:0}
 blockquote p:last-child{margin-bottom:0}
@@ -70,7 +76,7 @@ blockquote ul,blockquote ol{margin:.35rem 0}
 table{border-collapse:collapse;width:100%;margin:1.2rem auto;font-size:.93em;line-height:1.48}
 th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
 th{background:var(--quote);font-weight:600}
-tbody tr:nth-child(even){background:rgba(242,238,229,.42)}
+tbody tr:nth-child(even){background:var(--stripe)}
 ul,ol{padding-left:1.4rem;margin:.5rem auto .8rem}
 li{margin:.28rem 0}
 li>p{margin:.2rem 0}
@@ -78,21 +84,34 @@ li>ul,li>ol{margin:.2rem 0 .35rem}
 math{font-size:1.05em}
 math[display="block"]{margin:1rem 0;overflow-x:auto}
 header#title-block-header{display:none}
+*::-webkit-scrollbar{width:7px;height:7px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--quote-border);border-radius:99px}
 @media (max-width:700px){
 table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 @media (max-width:1100px){
 body{padding:4rem 1.1rem 5rem}
 #TOC{transform:translateX(-100%);transition:transform .2s ease;width:min(85vw,22rem);z-index:20;box-shadow:none}
-body.toc-open #TOC{transform:none;box-shadow:0 0 0 100vmax rgba(31,30,29,.25)}
-#tocbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:10;height:2.8rem;align-items:center;padding:0 1rem;background:var(--bg);border-bottom:1px solid var(--line);font:14px -apple-system,"PingFang SC",sans-serif;max-width:none;margin:0}
+body.toc-open #TOC{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+#tocbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:10;height:2.8rem;align-items:center;padding:0 3.2rem 0 1rem;background:var(--bg);border-bottom:1px solid var(--line);font:14px -apple-system,"PingFang SC",sans-serif;max-width:none;margin:0}
 #tocbar button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;padding:.25rem .7rem}
 #tocbar span{margin-left:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btn-theme{top:.4rem;right:.7rem;z-index:15}
 html{scroll-padding-top:3.6rem}
 body{font-size:16px}
 }
-@media print{#TOC,#tocbar{display:none}body{padding:0}}
+@media print{#TOC,#tocbar,#btn-theme{display:none}body{padding:0}html[data-theme="dark"] img{filter:none}}
 </style>
+  <script>
+  (function(){
+    try{
+      var t=localStorage.getItem('econ-theme');
+      if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+      document.documentElement.setAttribute('data-theme',t);
+    }catch(e){}
+  })();
+  </script>
 </head>
 <body>
 <nav id="TOC" role="doc-toc">
@@ -4521,8 +4540,26 @@ deep recession when interest rates approach zero and confidence is low,
 and keeping it too long risks high inflation.</li>
 </ol>
 <div id="tocbar"><button type="button" id="tocbtn">Contents</button><span id="tocnow"></span></div>
+<button id="btn-theme" class="icon-btn" type="button" title="Switch light / dark theme" aria-label="Switch theme">
+  <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+  </svg>
+  <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+</button>
 <script>
 (function(){
+  var root=document.documentElement,tbtn=document.getElementById('btn-theme'),sun=document.getElementById('icon-sun'),moon=document.getElementById('icon-moon');
+  function applyTheme(t){
+    root.setAttribute('data-theme',t);
+    sun.classList.toggle('hidden',t!=='dark');
+    moon.classList.toggle('hidden',t==='dark');
+    try{localStorage.setItem('econ-theme',t);}catch(e){}
+  }
+  applyTheme(root.getAttribute('data-theme')==='dark'?'dark':'light');
+  tbtn.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
   var toc=document.getElementById('TOC'),btn=document.getElementById('tocbtn'),now=document.getElementById('tocnow');
   btn.addEventListener('click',function(e){e.stopPropagation();document.body.classList.toggle('toc-open');});
   document.addEventListener('click',function(e){if(document.body.classList.contains('toc-open')&&!toc.contains(e.target))document.body.classList.remove('toc-open');});
